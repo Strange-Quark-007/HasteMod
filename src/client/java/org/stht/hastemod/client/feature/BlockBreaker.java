@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.stht.hastemod.client.HasteModClient;
@@ -79,25 +78,8 @@ public class BlockBreaker {
         if (state.isAir()) return false;
         if (blockSelEnabled && !Objects.equals(state.getBlock(), lastMinedBlock)) return false;
 
-        float speed = getMineSpeed(client, client.player.getInventory().getSelectedSlot(), state);
-        if (speed <= 1.0f) {
-            for (int i = 0; i < 9; i++) {
-                float newSpeed = getMineSpeed(client, i, state);
-                if (newSpeed > 1.0f) {
-                    if (client.player.getInventory().getSelectedSlot() != i) {
-                        client.player.getInventory().setSelectedSlot(i);
-                    }
-                    break;
-                }
-            }
-        }
         client.gameMode.startDestroyBlock(blockPos, DEFAULT_FACE);
         return true;
-    }
-
-    private float getMineSpeed(Minecraft client, int slot, BlockState state) {
-        if (client.player == null) return 1.0f;
-        return client.player.getInventory().getNonEquipmentItems().get(slot).getDestroySpeed(state);
     }
 
     private List<BlockPos> collectTargets(Minecraft client, HasteConfig cfg) {
