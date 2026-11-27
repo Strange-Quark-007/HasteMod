@@ -51,6 +51,10 @@ public class BlockBreaker {
             return;
         }
 
+        if (client.gameMode != null && client.gameMode.isDestroying()) {
+            client.gameMode.stopDestroyBlock();
+        }
+
         HasteConfig cfg = HasteConfig.get();
         List<BlockPos> targets = collectTargets(client, cfg);
         int broken = 0;
@@ -78,9 +82,18 @@ public class BlockBreaker {
         if (state.isAir()) return false;
         if (HasteConfig.get().isBlockIgnored(state.getBlock())) return false;
         if (blockSelEnabled && !Objects.equals(state.getBlock(), lastMinedBlock)) return false;
+        if (!canInstamine(client, state, blockPos)) return false;
 
         client.gameMode.startDestroyBlock(blockPos, DEFAULT_FACE);
         return true;
+    }
+
+    private boolean canInstamine(Minecraft client, BlockState state, BlockPos pos) {
+        if (client.player == null || client.level == null) return false;
+        if (client.player.getAbilities().instabuild) {
+            return state.getDestroySpeed(client.level, pos) >= 0.0f;
+        }
+        return state.getDestroyProgress(client.player, client.level, pos) >= 1.0f;
     }
 
     private List<BlockPos> collectTargets(Minecraft client, HasteConfig cfg) {
@@ -95,6 +108,7 @@ public class BlockBreaker {
             if (state.isAir()) return false;
             if (cfg.isBlockIgnored(state.getBlock())) return false;
             if (blockSelEnabled && !Objects.equals(state.getBlock(), lastMinedBlock)) return false;
+            if (!client.player.isWithinBlockInteractionRange(pos, 0.0)) return false;
             return true;
         };
 
