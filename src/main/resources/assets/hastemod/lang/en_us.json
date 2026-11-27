@@ -8,6 +8,8 @@
   "text.hastemod.group.shape": "Shape",
   "text.hastemod.group.throttle": "Throttle",
   "text.hastemod.group.throttle.tooltip": "Limits how many block-break attempts are made per tick. Lower values are less intensive on both the server and the client, and far less likely to trigger anti-cheats.",
+  "text.hastemod.group.ignored_blocks": "Ignored Blocks",
+  "text.hastemod.group.ignored_blocks.tooltip": "Block IDs that HasteMod will never break (e.g. minecraft:torch).",
 
   "text.hastemod.option.shape": "Shape",
   "text.hastemod.option.shape.tooltip": "The mining shape around you.\nCube: every block the radius can reach\nSphere: every block within radius distance\nLayer: one Y-layer at your feet (within the radius).\nTunnel: a 3×3 channel in the direction you look",

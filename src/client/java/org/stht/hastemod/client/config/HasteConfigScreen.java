@@ -1,17 +1,24 @@
 package org.stht.hastemod.client.config;
 
 import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.ListOption;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import dev.isxander.yacl3.api.controller.DropdownStringControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.stht.hastemod.HasteMod;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Environment(EnvType.CLIENT)
 public final class HasteConfigScreen {
@@ -19,6 +26,10 @@ public final class HasteConfigScreen {
 
     public static Screen build(Screen parent) {
         HasteConfig cfg = HasteConfig.get();
+        List<String> blockIds = BuiltInRegistries.BLOCK.keySet().stream()
+                .map(Identifier::toString)
+                .sorted()
+                .toList();
 
         return YetAnotherConfigLib.createBuilder()
                 .title(Component.literal(HasteMod.MOD_NAME))
@@ -74,6 +85,17 @@ public final class HasteConfigScreen {
                                                 .range(0, 200)
                                                 .step(1))
                                         .build())
+                                .build())
+                        .group(ListOption.<String>createBuilder()
+                                .name(Component.translatable("text.hastemod.group.ignored_blocks"))
+                                .description(OptionDescription.of(
+                                        Component.translatable("text.hastemod.group.ignored_blocks.tooltip")))
+                                .binding(new ArrayList<>(),
+                                        () -> cfg.ignoredBlocks,
+                                        v -> cfg.ignoredBlocks = new ArrayList<>(v))
+                                .controller(opt -> DropdownStringControllerBuilder.create(opt)
+                                        .values(blockIds))
+                                .initial("")
                                 .build())
                         .build())
                 .save(cfg::save)

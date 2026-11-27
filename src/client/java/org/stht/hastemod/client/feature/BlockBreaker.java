@@ -76,6 +76,7 @@ public class BlockBreaker {
         if (client.level == null || client.gameMode == null || client.player == null) return false;
         BlockState state = client.level.getBlockState(blockPos);
         if (state.isAir()) return false;
+        if (HasteConfig.get().isBlockIgnored(state.getBlock())) return false;
         if (blockSelEnabled && !Objects.equals(state.getBlock(), lastMinedBlock)) return false;
 
         client.gameMode.startDestroyBlock(blockPos, DEFAULT_FACE);
@@ -92,6 +93,7 @@ public class BlockBreaker {
             if (client.level == null) return false;
             BlockState state = client.level.getBlockState(pos);
             if (state.isAir()) return false;
+            if (cfg.isBlockIgnored(state.getBlock())) return false;
             if (blockSelEnabled && !Objects.equals(state.getBlock(), lastMinedBlock)) return false;
             return true;
         };
