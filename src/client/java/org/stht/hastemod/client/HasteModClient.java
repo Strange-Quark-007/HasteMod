@@ -20,6 +20,7 @@ public class HasteModClient implements ClientModInitializer {
     private static KeyMapping useKey;
     private static KeyMapping toggleKey;
     private static KeyMapping toggleBlockSelKey;
+    private static KeyMapping ignoreBlockKey;
 
     @Override
     public void onInitializeClient() {
@@ -40,6 +41,11 @@ public class HasteModClient implements ClientModInitializer {
                 InputConstants.getKey("key.keyboard.y").getValue(),
                 CATEGORY));
 
+        ignoreBlockKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key." + HasteMod.MOD_ID + ".ignore_block",
+                InputConstants.getKey("key.keyboard.o").getValue(),
+                CATEGORY));
+
         ClientTickEvents.END_CLIENT_TICK.register(BREAKER::onTick);
 
         HasteMod.LOGGER.info("Initialized");
@@ -55,6 +61,10 @@ public class HasteModClient implements ClientModInitializer {
 
     public static KeyMapping getToggleBlockSelKey() {
         return toggleBlockSelKey;
+    }
+
+    public static KeyMapping getIgnoreBlockKey() {
+        return ignoreBlockKey;
     }
 
     public static void onBlockBreak(BlockPos pos) {

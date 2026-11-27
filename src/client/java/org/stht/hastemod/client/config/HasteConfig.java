@@ -82,6 +82,13 @@ public class HasteConfig {
         return item != Items.AIR && ignoredItems.contains(item);
     }
 
+    public boolean addIgnoredBlock(Block block) {
+        if (isBlockIgnored(block)) return false;
+        ignoredBlocks.add(BuiltInRegistries.BLOCK.getKey(block).toString());
+        save();
+        return true;
+    }
+
     private void refreshIgnoredCache() {
         Set<String> normalized = new HashSet<>();
         Set<Item> items = new HashSet<>();

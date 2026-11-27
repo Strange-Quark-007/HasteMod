@@ -8,6 +8,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.stht.hastemod.client.HasteModClient;
 import org.stht.hastemod.client.config.HasteConfig;
 
@@ -40,6 +42,20 @@ public class BlockBreaker {
             client.player.sendSystemMessage(Component.translatable(
                     blockSelEnabled ? "msg.hastemod.block_sel_toggled_on"
                                     : "msg.hastemod.block_sel_toggled_off"));
+        }
+
+        if (HasteModClient.getIgnoreBlockKey().consumeClick() && !client.isPaused()) {
+            if (client.hitResult instanceof BlockHitResult hit
+                    && hit.getType() == HitResult.Type.BLOCK
+                    && client.level != null) {
+                Block block = client.level.getBlockState(hit.getBlockPos()).getBlock();
+                boolean added = HasteConfig.get().addIgnoredBlock(block);
+                client.player.sendSystemMessage(Component.translatable(
+                        added ? "msg.hastemod.block_ignored" : "msg.hastemod.block_already_ignored",
+                        block.getName()));
+            } else {
+                client.player.sendSystemMessage(Component.translatable("msg.hastemod.no_target_block"));
+            }
         }
 
         if (!enabled) return;
